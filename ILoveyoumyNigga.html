@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAPPY 7 MONTHS! ❤️</title>
+  <!-- Google Fonts: Pacifico, Quicksand, Baloo 2 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            babyPink: '#ffd6e7',
+            cherryRed: '#d91e4f',
+            softLavender: '#e6d9ff',
+            blushPink: '#ffeef5',
+            roseGlow: '#ff6b9d',
+          },
+          fontFamily: {
+            romantic: ['Pacifico', 'cursive'],
+            body: ['Quicksand', 'sans-serif'],
+            playful: ['Baloo 2', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Global dreamy background & typography */
+    :root {
+      --baby-pink: #ffd6e7;
+      --cherry-red: #d91e4f;
+      --soft-lavender: #e6d9ff;
+      --blush-pink: #ffeef5;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Quicksand', sans-serif;
+      color: #5c2a42;
+      background: linear-gradient(135deg, #ffeef5 0%, #ffd6e7 38%, #e6d9ff 72%, #fff5fa 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-romantic { font-family: 'Pacifico', cursive; }
+    .font-playful { font-family: 'Baloo 2', cursive; }
+
+    /* Soft ambient glowing blobs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(70px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -24px) scale(1.08); }
+    }
+
+    /* Floating hearts background layer */
+    #hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      12% { opacity: 0.72; }
+      85% { opacity: 0.55; }
+      100% {
+        transform: translateY(-112vh) rotate(28deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Page container transitions */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px) scale(0.985);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .page-view.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation: pageFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Frosted romantic glass card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 18px 50px rgba(217, 30, 79, 0.14), 0 4px 16px rgba(173, 126, 224, 0.12);
+    }
+
+    /* Romantic glowing button */
+    .btn-romantic {
+      background: linear-gradient(135deg, #ff5d8f 0%, #d91e4f 100%);
+      color: #fff;
+      font-family: 'Baloo 2', cursive;
+      box-shadow: 0 10px 26px rgba(217, 30, 79, 0.35), inset 0 2px 6px rgba(255, 255, 255, 0.38);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-romantic:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 34px rgba(217, 30, 79, 0.45), 0 0 22px rgba(255, 107, 157, 0.5);
+    }
+
+    .btn-romantic:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.9);
+      color: #d91e4f;
+      border: 1.5px solid #ffd6e7;
+      font-family: 'Baloo 2', cursive;
+      box-shadow: 0 6px 16px rgba(217, 30, 79, 0.1);
+      transition: all 0.25s ease;
+    }
+
+    .btn-soft:hover {
+      background: #ffeef5;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(217, 30, 79, 0.16);
+    }
+
+    /* Gentle float for cute bear SVGs */
+    .gentle-bounce {
+      animation: gentleBounce 3.6s ease-in-out infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Polaroid hover animation */
+    .polaroid {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 26px rgba(130, 62, 92, 0.14);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-8px) rotate(0deg) scale(1.03) !important;
+      box-shadow: 0 20px 38px rgba(217, 30, 79, 0.22);
+      z-index: 10;
+    }
+
+    /* Flip card for Reasons page */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 155px;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+    }
+    .flip-front {
+      background: linear-gradient(145deg, #fff5fa, #ffd6e7);
+      border: 2px solid #ffffff;
+      box-shadow: 0 8px 22px rgba(217, 30, 79, 0.12);
+    }
+    .flip-back {
+      background: linear-gradient(145deg, #d91e4f, #ff5d8f);
+      color: #fff;
+      transform: rotateY(180deg);
+      box-shadow: 0 12px 28px rgba(217, 30, 79, 0.28);
+    }
+
+    /* Envelope animation for Letter page */
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      background: linear-gradient(180deg, #ffbdd6 0%, #ffa3c6 100%);
+      border-radius: 18px;
+      box-shadow: 0 16px 36px rgba(217, 30, 79, 0.22);
+      overflow: hidden;
+      transition: transform 0.35s ease;
+    }
+    .envelope-wrapper:hover .envelope-box {
+      transform: translateY(-4px);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 145px;
+      background: linear-gradient(180deg, #ff8ab6 0%, #ffaccb 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+    }
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, #ff99bf 100%);
+      clip-path: polygon(0 100%, 0 38%, 50% 72%, 100% 38%, 100% 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-seal {
+      position: absolute;
+      top: 118px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 9999px;
+      background: #d91e4f;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 6px 18px rgba(217, 30, 79, 0.4);
+      z-index: 5;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .envelope-wrapper.open .envelope-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    .letter-paper {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-20px);
+      transition: max-height 0.9s ease, opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s;
+    }
+    .letter-paper.open {
+      max-height: min(72vh, 900px);
+      opacity: 1;
+      transform: translateY(0);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+      scrollbar-color: #ff8eb3 #ffeef5;
+    }
+    .letter-paper.open::-webkit-scrollbar {
+      width: 8px;
+    }
+    .letter-paper.open::-webkit-scrollbar-track {
+      background: #ffeef5;
+      border-radius: 9999px;
+    }
+    .letter-paper.open::-webkit-scrollbar-thumb {
+      background: #ff8eb3;
+      border-radius: 9999px;
+    }
+
+    /* Forever reveal button glow state */
+    .forever-glow {
+      animation: foreverPulse 1.8s ease-in-out infinite;
+      transform: scale(1.06);
+      background: linear-gradient(135deg, #d91e4f 0%, #ff4d88 50%, #c9184a 100%) !important;
+      box-shadow: 0 0 28px rgba(217, 30, 79, 0.75), 0 0 60px rgba(255, 107, 157, 0.65) !important;
+      cursor: default !important;
+    }
+
+    @keyframes foreverPulse {
+      0%, 100% { box-shadow: 0 0 26px rgba(217, 30, 79, 0.65), 0 0 54px rgba(255, 107, 157, 0.45); }
+      50% { box-shadow: 0 0 38px rgba(217, 30, 79, 0.9), 0 0 76px rgba(255, 107, 157, 0.8); }
+    }
+
+    /* Burst heart particles */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 24px;
+      animation: burstFly 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes burstFly {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* Fireworks canvas behind New Year content */
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      display: none;
+    }
+    #fireworks-canvas.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-cherryRed">
+  <!-- Ambient pastel glow orbs -->
+  <div class="ambient-orb w-80 h-80 bg-pink-300 top-6 left-4"></div>
+  <div class="ambient-orb w-96 h-96 bg-purple-300 bottom-8 right-6" style="animation-delay: -5s;"></div>
+  <div class="ambient-orb w-64 h-64 bg-rose-200 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style="animation-delay: -9s;"></div>
+
+  <!-- Floating Hearts Layer -->
+  <div id="hearts-layer" aria-hidden="true"></div>
+
+  <!-- Fireworks Canvas (shown on newyear.html) -->
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- Music Toggle Button (OFF by default) -->
+  <button
+    id="music-toggle"
+    onclick="toggleMusic()"
+    title="Toggle soft music-box melody"
+    class="fixed top-4 right-4 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/85 backdrop-blur-md border border-pink-200 shadow-lg text-cherryRed font-playful font-semibold text-sm hover:scale-105 transition-all"
+  >
+    <span id="music-icon">🎵</span>
+    <span id="music-label" class="hidden sm:inline">Music: OFF</span>
+  </button>
+
+  <!-- Top Navigation Indicator Pill -->
+  <header class="fixed top-4 left-4 right-24 sm:right-auto z-40 flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/80 backdrop-blur-md border border-pink-200 shadow-md">
+    <span class="text-xs font-playful font-bold text-cherryRed whitespace-nowrap" id="page-badge">1 / 7</span>
+    <div class="flex items-center gap-1.5" id="nav-dots" aria-label="Page navigation"></div>
+  </header>
+
+  <!-- Main Multi-Page Container -->
+  <main class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center px-4 pt-20 pb-12">
+
+    <!-- =====================================================
+         PAGE 1 — index.html
+    ====================================================== -->
+    <section id="page-index" class="page-view active w-full max-w-2xl flex-col items-center justify-center">
+      <div class="glass-card w-full rounded-[32px] p-6 sm:p-10 text-center relative overflow-hidden">
+        <!-- Corner flower accents -->
+        <span class="absolute top-4 left-5 text-2xl opacity-75">🌸</span>
+        <span class="absolute top-4 right-5 text-2xl opacity-75">🌹</span>
+        <span class="absolute bottom-4 left-5 text-2xl opacity-70">💕</span>
+        <span class="absolute bottom-4 right-5 text-2xl opacity-70">🌷</span>
+
+        <h1 class="font-romantic text-4xl sm:text-5xl md:text-6xl text-cherryRed drop-shadow-sm mb-3 leading-tight">
+          Happy 7 Months, My Niggaaaaa!
+        </h1>
+
+        <p class="font-playful text-lg sm:text-xl text-pink-700 mb-6">
+          To my favourite person in the entire universe.
+        </p>
+
+        <div class="w-56 sm:w-64 mx-auto my-2 gentle-bounce">
+          <img src="assets/images/couple.png" alt="A cute couple sitting together" class="w-full h-auto rounded-2xl drop-shadow-md object-cover" />
+        </div>
+
+        <p class="text-sm sm:text-base text-rose-900/85 leading-relaxed max-w-lg mx-auto mb-8 font-medium">
+          Seven whole months of laughter, late night talks, warm hugs, and making the prettiest memories together. Let's celebrate us and welcome 2027 hand in hand. 💗
+        </p>
+
+        <button onclick="goToPage(1)" class="btn-romantic px-8 py-4 rounded-full text-lg sm:text-xl font-bold inline-flex items-center gap-2">
+          Open Your Surprise 💌
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGE 2 — newyear.html
+    ====================================================== -->
+    <section id="page-newyear" class="page-view w-full max-w-2xl flex-col items-center justify-center">
+      <div class="glass-card w-full rounded-[32px] p-6 sm:p-10 text-center relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100 text-purple-700 font-playful text-sm font-semibold mb-4 shadow-sm">
+          🎆 Happy New Year 2027 🎆
+        </div>
+
+        <h1 class="font-romantic text-4xl sm:text-5xl text-cherryRed drop-shadow-sm mb-3 leading-tight">
+          Entering 2027 With You ❤️
+        </h1>
+
+        <p class="font-playful text-base sm:text-lg text-pink-700 mb-5">
+          Sparkles in the sky, butterflies in my heart, and you right beside me.
+        </p>
+
+        <div class="w-56 sm:w-64 mx-auto my-3 gentle-bounce">
+          <img src="assets/images/newyear-couple.png" alt="A couple kissing under glowing lights" class="w-full h-auto rounded-2xl drop-shadow-md object-cover" />
+        </div>
+
+        <p class="text-sm sm:text-base text-rose-900/85 leading-relaxed max-w-lg mx-auto mb-8 font-medium">
+          As 2026 fades away and 2027 begins, my biggest wish is simple: more laughs, more happiness, more peace and blessings, and another whole year of loving you more deeply every single day. Cheers to us, Sanjuuu! 💖🥂✨
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button onclick="goToPage(0)" class="btn-soft px-6 py-3 rounded-full text-base font-semibold">
+            ← Back
+          </button>
+          <button onclick="goToPage(2)" class="btn-romantic px-8 py-3.5 rounded-full text-base sm:text-lg font-bold">
+            Let's Relive Our Story →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGE 3 — story.html
+    ====================================================== -->
+    <section id="page-story" class="page-view w-full max-w-3xl flex-col items-center justify-center">
+      <div class="glass-card w-full rounded-[32px] p-6 sm:p-10 relative">
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 text-cherryRed font-playful text-sm font-semibold mb-3">
+            💗 Our Story Timeline
+          </div>
+          <h1 class="font-romantic text-4xl sm:text-5xl text-cherryRed mb-2">
+            How It All Began...
+          </h1>
+          <p class="text-sm text-pink-700 font-medium">
+            Tap any moment below to relive our favourite memories!
+          </p>
+        </div>
+
+        <!-- Vertical Heart Timeline -->
+        <div class="relative max-w-xl mx-auto pl-8 sm:pl-10 space-y-5 before:content-[''] before:absolute before:left-3.5 sm:before:left-4 before:top-2 before:bottom-2 before:w-1 before:bg-gradient-to-b before:from-pink-300 before:via-cherryRed before:to-purple-300 before:rounded-full" id="timeline-list">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 mt-9">
+          <button onclick="goToPage(1)" class="btn-soft px-6 py-3 rounded-full text-base font-semibold">
+            ← Back
+          </button>
+          <button onclick="goToPage(3)" class="btn-romantic px-8 py-3.5 rounded-full text-base sm:text-lg font-bold">
+            Our Memories →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGE 4 — memories.html
+    ====================================================== -->
+    <section id="page-memories" class="page-view w-full max-w-5xl flex-col items-center justify-center">
+      <div class="glass-card w-full rounded-[32px] p-6 sm:p-10">
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 text-cherryRed font-playful text-sm font-semibold mb-3">
+            📸 Our Little World
+          </div>
+          <h1 class="font-romantic text-4xl sm:text-5xl text-cherryRed mb-2">
+            Memories I Never Want to Forget
+          </h1>
+          <p class="font-playful text-xl sm:text-2xl font-bold text-cherryRed mt-2">
+            #adijayforever
+          </p>
+        </div>
+
+        <!-- 8 Polaroid Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="memories-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 mt-10">
+          <button onclick="goToPage(2)" class="btn-soft px-6 py-3 rounded-full text-base font-semibold">
+            ← Back
+          </button>
+          <button onclick="goToPage(4)" class="btn-romantic px-8 py-3.5 rounded-full text-base sm:text-lg font-bold">
+            Why I Love You →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGE 5 — reasons.html
+    ====================================================== -->
+    <section id="page-reasons" class="page-view w-full max-w-5xl flex-col items-center justify-center">
+      <div class="glass-card w-full rounded-[32px] p-6 sm:p-10">
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 text-cherryRed font-playful text-sm font-semibold mb-3">
+            ❤️ 100 Reasons Why I Love You
+          </div>
+          <h1 class="font-romantic text-4xl sm:text-5xl text-cherryRed mb-2">
+            Little Things I Love About You
+          </h1>
+          <p class="text-sm text-pink-700 font-medium">
+            Click any card to flip and reveal a sweet note ✨
+          </p>
+        </div>
+
+        <!-- 12 Flip/Reveal Cards Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5" id="reasons-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 mt-10">
+          <button onclick="goToPage(3)" class="btn-soft px-6 py-3 rounded-full text-base font-semibold">
+            ← Back
+          </button>
+          <button onclick="goToPage(5)" class="btn-romantic px-8 py-3.5 rounded-full text-base sm:text-lg font-bold">
+            A Letter For You 💌
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGE 6 — letter.html
+    ====================================================== -->
+    <section id="page-letter" class="page-view w-full max-w-2xl flex-col items-center justify-center relative">
+      <img
+        src="assets/images/letter-left.png"
+        alt="Cute couple relaxing together"
+        class="hidden xl:block absolute left-[calc(-260px)] top-40 w-60 rounded-2xl shadow-xl object-cover"
+      />
+      <img
+        src="assets/images/letter-right.png"
+        alt="Cute couple talking together"
+        class="hidden xl:block absolute right-[calc(-260px)] top-40 w-60 rounded-2xl shadow-xl object-cover"
+      />
+      <div class="glass-card w-full rounded-[32px] p-6 sm:p-10 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 text-cherryRed font-playful text-sm font-semibold mb-3">
+          💌 A Letter For You
+        </div>
+        <h1 class="font-romantic text-4xl sm:text-5xl text-cherryRed mb-2">
+          To My Forever Person...
+        </h1>
+        <p class="text-sm text-pink-700 mb-6 font-medium" id="envelope-hint">
+          Tap the envelope to open your love letter 💕
+        </p>
+
+        <!-- Clickable Envelope -->
+        <div class="envelope-wrapper mb-4" id="envelope" onclick="toggleEnvelope()">
+          <div class="envelope-box">
+            <div class="envelope-flap"></div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-seal">❤️</div>
+            <div class="absolute bottom-5 left-0 right-0 text-center z-3 font-playful text-white font-semibold tracking-wide text-sm drop-shadow">
+              For My Sanju 💌
+            </div>
+          </div>
+        </div>
+
+        <!-- Unfolding Handwritten Letter -->
+        <div class="letter-paper text-left" id="letter-paper">
+          <div class="bg-[#fffaf4] border-2 border-pink-200 rounded-2xl p-6 sm:p-8 shadow-inner mt-4 relative">
+            <span class="absolute top-3 right-4 text-2xl opacity-70">🌹</span>
+            <p class="font-romantic text-2xl text-cherryRed mb-4">My dearest Sanjuuuu, ❤️</p>
+            <div class="space-y-4 text-rose-950/90 text-sm sm:text-base leading-relaxed font-medium">
+              <p>
+                First of all, HAPPY 7 MONTHS TO USSSS! And HAPPY NEW YEAR, MY LOVE, MY BABY, MY HUBBY, MY EVERYTHING! 🥹❤️
+              </p>
+              <p>
+                I honestly don't even know where to begin because how am I supposed to fit everything I feel for you into one little letter? There's just SO MUCH I want to tell you, and somehow, even after talking to you every day, I still feel like there are a million things left unsaid. I can't express the feeling I've for you, its beyond words. But I guess this letter is my attempt to put some of it into words, even if it doesn't come close to how I actually feel about you, coz you're literally my whole world, my everything!!! We are 2 bodies but one soul 🤭, you're my whole hearttt!!!
+              </p>
+              <p>
+                You know, sometimes I sit and think about how you became such a huge part of my life. Like, how did this one human manage to become my favourite notification, my biggest distraction, my personal headache and my favourite person all at once? 😭 I never imagined I'd get attached to someone this muchhh, like fr, a day without talking to you feels like a week and a week without you feels like an eternity. I'd fr get tears or feel like crying if I don't get to talk to you. I thank God everyday for bringing you into my life, and I really can't imagine without you in it. You aren't a part of my life, you are my whole life. You mean a lot to me than you can ever imagine. You are my love, my life, my dream that I get everyday, my happiness, my everything literally. I have never NEVER felt this way to anyone before! Its all for you and coz of you MY DARLINGGG!!! I can't believe you've got me so addicted to you dumbass. I never knew what love was until I met you, you the one who gave me all the love and taught me what it actually is. I love you more than anything babyyy, my sweetheart!!! First love they say but I realised that it never happened to me until I met you. Anything before you was TRASH, anything after you doesn't exist! coz you were all of my yesterdays, today and all of the tomorrows! I'd choose you everyday and over anyone and anything! Thanks for bearing with me when I wasn't myself, when I was at my lowest, when I was the most diffcult one to love, thanks for everything my babyyy!!
+              </p>
+              <p>
+                I love you. And I mean it in every possible way. I may have not expressed this much anytime before but that doesn't mean I never loved you this much, I always did but needed a lot to realise where I'm going wrong and now since I finally have, I wouldn't wanna lose you for anything, coz u only mineeee, Life has got us to a lot of roller coasters, we've gone through everything together and stood still, stronger infact. We've passed all the tests God had put us through and proved him that we can survive it all together and come out stronger. We've passed it all, now no more room for any bs (room is just for us 😏), it just US US and US forever, no bs ppl, no traumas, no dramas, just US for the next 69 yrs and 7 lives. Main tera, tu mera, together we make Tiara 🥰😘. I promise that every moment from now will be the best for us and never let you go through anything again!!! I promise to stay by your side through thick and thin, I promise to never let you down ever again, never let you shed a drop of tear, will love you more than anything, WDYM I won't??! I'm literally you WIFE 🙈.
+              </p>
+              <p>
+                You're the light in my darkness, calm in my chaos, you bring joy to my dull, gloomy life, you're literally my oxygen!!! I can never imagine a day without you.I love you on the days when we're laughing over the stupidest things, when we're being all cheesy and annoying, when we're making plans for the future and when we're just doing absolutely nothing together. I love the little things about you, the things you probably don't even realise I notice. I love having you around, I love talking to you, I love missing you, and I love knowing that somewhere in this huge world, I have you, and you have no idea how lucky I feel everytime I think about it. I love you for the way you make me feel, for the way you make me smile, for the way you make me feel safe and loved. I love you for being you. No one ever has been this genuine to me ever after my parents and ilysmmm. God really cooked when he made us meet and even get MARRIED noww!! WOW. We're a match made in heaven fr. Got us through a lot but issokayy a lot of bs happens before everything would go right and here we are, stronger and inseparable. MWAHHH
+              </p>
+              <p>
+                And baby, I know I'm not always the easiest person to understand. I know I've been really bad, not given you enough, been dumb, felt like I don't deserve you at all. Sometimes I've gone quiet, sometimes I acted like I don't care when I actually care WAY too much, and sometimes I struggled to express what I'm feeling. I know there have been moments when my reactions or my silence have hurt you, and I'm genuinely sorry for those moments. You never deserve to feel unwanted, unimportant or like you're the only one trying. Coz things aren't gonna be the same anymore my LOVE, I've changed a lottt, I fr have babyy and you mean a lot to me, more than anything and more than you can imagine. I promise on everything I love, I'd never repeat any of those mistakes ever again, let you down or let you go through any bs again, I mean it, its all over! Let's leave all bs in 2026 and start our new year and new life fresh together, with a lots of peace, joy and happiness! I'll give you everything and my best, coz you deserve the world!!! Sorry for everything baby, I've been really dumb, lets forget and forgive me if possible. I get tears everytime I think about how much I let you go through, I'm genuinely sorry for everything, I never meant to do anything intentionally, I acknowledge my mistakes and take accountability of it, I genuinely repent everything, I'll never let anything happen again
+              </p>
+              <p>
+                I'm not going to pretend I'll magically become perfect overnight, but I promise I'll keep working on myself, to give you the BESTTT, take care of you like no one ever has and keep you above the world! I'll try to communicate better, listen more, understand you better and make sure my actions show you the love I have for you. I don't want us to keep hurting each other over things we could work through together. I'm genuinely sorry for all the times I have treated you bad, I was dumb, stupid but not anymore, I've changed and this version of me isn't gonna lose you for anything, you mine and only mine! I've known your value, you're fr a gem, I was dumb to not see anything but now I know and I'd not let you go no matter what, took a lot of your efforts for me to get this realisation, I'd never make them go meaningless baby. I'm here for you no matter who stays with you so dw about anything. You the bestttt anyone could ever have and I got lucky fortunately! Billions of thanks to GOD, even that would be less coz you have no idea how happy I feel everytime I think you're my bf, oh wait my husband 🙈.
+              </p>
+              <p>
+                And I want you to understand something: I never want my past, misunderstandings or unnecessary insecurities to become bigger than what we have today. What matters to me is US, the people we're becoming and the life we're trying to build together. I want us to grow without constantly being afraid of what might go wrong. I want us to trust each other, feel secure with each other and never feel like we have to walk on eggshells around one another, most importantly, not letting any TRASH bw us, and it won't too. Its just US from now and I know we gonna rock every moment from now together.
+              </p>
+              <p>
+                I know we're both imperfect. We'll have disagreements, silly fights, misunderstandings and days when we don't get each other. But I hope we never forget that it's never supposed to be me vs you ( I mean its the same dialogue you told but nvm 😂) It's always supposed to be us vs the problem. I want us to learn how to love each other better instead of giving up on each other when things get difficult. And I trust that you never will. I may even doubt myself or go wrong at times but can never doubt you in anything. I promise to keep you happy and take care of you until my last breath coz you were all that I ever wanted and I never realised that. 
+              </p>
+              <p>
+                And Sanju, thank you. Thank you for loving me, Thanks for understanding me like no one ever has, for being there always no matter what, for making me feel special, for the affection, the attention, the laughs, the hugs and all those little moments that mean more to me than I can explain. Thank you for being part of my life, part what, you're my whole lifeee, and giving me memories that I know I'll look back at with the biggest smile. Thanks for everything niggaaaa. Let's make more and more memories together and make our life a beautiful one.
+              </p>
+              <p>
+                I want so many things with you. I want random drives, late-night conversations, spontaneous plans, silly photographs, holidays, celebrations, birthdays, anniversaries, boring grocery trips, lazy Sundays and all the ordinary little things in between. I want to experience life's biggest milestones with you, but I also want to enjoy the smallest moments with you. I want that dreamy wedding with you where you're waiting for me and I walk down the isle (udaipur, don't forget), have Tiara, go to her PTMs, have the pillow fights you'd talk about, grow old with you and look back at our sruvival skills in college and laugh at these stupid people(half of them would've died) but still we'd not stop gossping 😭
+              </p>
+              <p>
+                I want us to look back years from now and laugh at how dramatic, childish and hopelessly in love we were. I want us to keep choosing each other, even when life gets busy and things aren't always exciting. I want to see you achieve everything you've ever dreamed of, stand beside you when things get difficult and celebrate every little victory of yours as if it's my own, I'd be your biggest cheerleader, your fan which I already am, one smile you give is enough for me to ge flattered, I get lost in those coffee drop eyes of yours, how addictive ughhh. You my home, even my chatgpt knows that. Ilysmmm baby, its not enough how many ever times I tell you ily 😭.
+              </p>
+              <p>
+                And if there's one thing I want you to remember, it's this: YOU ARE LOVED. Not just when you're happy, not just when everything is going perfectly, but even on your difficult days. You don't have to be perfect for me to love you. You can have bad days, feel low, be vulnerable and tell me when something hurts. I'd always be there for you no matter what. I would've your back, your front, your sides and everything in between. I might've told things back then which I never meant too, I wouldn't realise anything, I'm really sorry for that, it wasn't me, Idk what was I doing only, I was dumb, if I look back at it I feel disgusted honestly. Thanks for bearing all that, you really had pulled out a dangerous move which no one in your place would ever had. YOU REALLY ARE SO GREAT! 
+              </p>
+              <p>
+                As we enter 2027, I hope this year brings us more happiness, more understanding, more laughter, more peace and a million more reasons to fall in love with each other. I hope we become better individuals and an even stronger couple. I hope we fulfil our dreams, achieve our goals and build a beautiful future together. May God bless us and keep us happy always, together for the next 69 years and the rest of the 7 lives. We've entered a new life that is our marriage, I hope everything goes well and right from now with our lives filled with peace and a lots of happiness and no unnecessary dramas. You came into my life when I wasn't ready for aything, now I cant imagine my life without you. I want to be with you forever and ever and ever until my last breath. May we be blessed with a lots of joy, happiness, peace and no bs and bs people this year. Let's forget everything behind in 2026 and start fresh with a lots of love, peace and happiness in 2027. May this year be the begininning of all the happiness, may it be the best from now. You were and are always in all my prayers, may you acheive everything you want and stay happy, healthy always. Ilysm baby. I'm the luckiest girl in the world rn, coz I HAVE YOU! People come and go, but you're my forever!!! Lessons are learnt to never make the mistakes again, so lets just forget the past and leave it behind and start a new, peaceful lifeee, where its just US and no one else. No SHAATA people from now!!!
+              </p>
+              <p>
+                And lastly, my favourite idiot, thank you for being MY PERSON. Out of all the people I could have met, I'm so glad our paths crossed. You're the only best thing that has happened to me in these 3 years and what this shitty college could possibly give me, I should thank it for that alone. I wouldn't have survived college if it wasn't for you. Thank you for making every moment in college breathable, you were the only butterfly that saved me from the snakes around and I'm soo soo soo lucky to have you.I wonder how did I get so lucky everytime I look at you, I'd never wanna lose you for anything. You my god's gift, I'd never do anything again that'd disappoint you.I don't know what every single day of our future will look like, but I know I want to put my heart into building something beautiful with you, and I promise it'll be the besttt from now, I'll not let anything happen every again and keep you happy forever. I pray for our future to be the bestt and all the negativity to stay away from us. 🧿 I want you to stay happy and God to take care of you giving you everything that you want at the times I'm not there, nothing should be less for you or should feel like a void. You deserve the whole world! If God asked me to choose bw you and my dream I'd choose you without any hesitation coz that's how much ily 🥹, I really can't fit it within this one letter, I'd need a whole book to express my love for you.
+              </p>
+              <p>
+                1.7 years since we met, 7 months to our relationship, 2 weeks since our MARRIAGE, countless memories to make. Here's to us, our little world, our craziness and our forever. Longgg way to go, this is just the beginning, so fasten your seatbelt and bear with me for the next 69 years.
+              </p>
+              <p>
+                I LOVE YOU SOOOOO MUCH, NIGGAAAAA. MORE THAN MY WORDS, MY TEXTS AND THIS ENTIRE WEBSITE COULD EVER EXPLAIN. 😭❤️
+              </p>
+              <p>
+                Now come here and give your wifey a biiiiig hug. You're stuck with me, unfortunately. No refunds, no exchanges. 😭💋
+              </p>
+              <p class="font-romantic text-2xl text-cherryRed text-right pt-2">
+                Forever and always,<br />
+                YOUR ADITEAAA. ❤️
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 mt-8">
+          <button onclick="goToPage(4)" class="btn-soft px-6 py-3 rounded-full text-base font-semibold">
+            ← Back
+          </button>
+          <button onclick="goToPage(6)" class="btn-romantic px-8 py-3.5 rounded-full text-base sm:text-lg font-bold">
+            One Last Surprise...
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGE 7 — forever.html
+    ====================================================== -->
+    <section id="page-forever" class="page-view w-full max-w-2xl flex-col items-center justify-center">
+      <div class="glass-card w-full rounded-[32px] p-6 sm:p-10 text-center relative overflow-hidden">
+        <span class="absolute top-4 left-5 text-2xl">💍</span>
+        <span class="absolute top-4 right-5 text-2xl">🌸</span>
+        <span class="absolute bottom-4 left-5 text-2xl">🧸</span>
+        <span class="absolute bottom-4 right-5 text-2xl">💕</span>
+
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 text-cherryRed font-playful text-sm font-semibold mb-3">
+          💍 Forever & Always
+        </div>
+
+        <h1 class="font-romantic text-4xl sm:text-5xl text-cherryRed mb-4">
+          One Last Question...
+        </h1>
+
+        <div class="flex items-center justify-center gap-4 my-3 gentle-bounce">
+          <img src="assets/images/forever-couple.png" alt="A cute couple at a carnival" class="w-56 sm:w-64 h-auto rounded-2xl drop-shadow-md object-cover" />
+        </div>
+
+        <p class="text-sm sm:text-base text-rose-900/90 leading-relaxed max-w-lg mx-auto mb-5 font-medium">
+          Out of all the people in this world, I'm so glad I found you. Here's to all the memories we've made, all the dreams we're yet to fulfil, and a lifetime of choosing each other.
+        </p>
+
+        <p class="font-playful text-xl sm:text-2xl font-bold text-cherryRed mb-7">
+          Are you ready to be stuck with me forever?
+        </p>
+
+        <!-- CRITICAL Forever Surprise Button -->
+        <button
+          id="forever-btn"
+          onclick="revealForever(event)"
+          class="btn-romantic px-8 py-4 rounded-full text-lg sm:text-xl font-bold transition-all duration-500 max-w-full"
+        >
+          Will You Be Mine Forever? 💍
+        </button>
+
+        <p id="forever-sub" class="mt-4 text-sm text-pink-700 font-playful opacity-0 transition-opacity duration-500">
+          Locked in forever. No refunds, no exchanges! 💕✨
+        </p>
+
+        <p id="adijay-name" class="mt-5 text-5xl sm:text-6xl font-romantic font-bold text-cherryRed opacity-0 scale-75 transition-all duration-700">
+          #AdiJay
+        </p>
+
+        <div class="mt-8">
+          <button onclick="goToPage(5)" class="btn-soft px-6 py-2.5 rounded-full text-sm font-semibold">
+            ← Back to Letter
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. MULTI-PAGE NAVIGATION STATE
+    // =========================================================================
+    const PAGES = [
+      { id: 'page-index',    file: 'index.html',    title: 'HAPPY 7 MONTHS! ❤️' },
+      { id: 'page-newyear',  file: 'newyear.html',  title: 'HAPPY NEW YEAR 2027! 🎆' },
+      { id: 'page-story',    file: 'story.html',    title: 'OUR STORY 💗' },
+      { id: 'page-memories', file: 'memories.html', title: 'OUR LITTLE WORLD 📸' },
+      { id: 'page-reasons',  file: 'reasons.html',  title: '100 REASONS WHY I LOVE YOU ❤️' },
+      { id: 'page-letter',   file: 'letter.html',   title: 'A LETTER FOR YOU 💌' },
+      { id: 'page-forever',  file: 'forever.html',  title: 'FOREVER & ALWAYS 💍' },
+    ];
+
+    let currentPage = 0;
+
+    function buildNavDots() {
+      const container = document.getElementById('nav-dots');
+      container.innerHTML = PAGES.map((p, idx) => `
+        <button
+          onclick="goToPage(${idx})"
+          title="${p.file}"
+          aria-label="Go to ${p.file}"
+          class="h-2.5 rounded-full transition-all duration-300 ${idx === currentPage ? 'w-6 bg-cherryRed' : 'w-2.5 bg-pink-300 hover:bg-pink-400'}"
+        ></button>
+      `).join('');
+    }
+
+    function goToPage(index) {
+      if (index < 0 || index >= PAGES.length) return;
+      document.getElementById(PAGES[currentPage].id).classList.remove('active');
+      currentPage = index;
+      const target = PAGES[currentPage];
+      document.getElementById(target.id).classList.add('active');
+      document.title = target.title;
+      document.getElementById('page-badge').textContent = `${currentPage + 1} / ${PAGES.length}`;
+      buildNavDots();
+
+      // Toggle fireworks only on newyear.html (index 1)
+      const fwCanvas = document.getElementById('fireworks-canvas');
+      if (currentPage === 1) {
+        fwCanvas.classList.add('active');
+        startFireworks();
+      } else {
+        fwCanvas.classList.remove('active');
+        stopFireworks();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 2. FLOATING HEARTS BACKGROUND
+    // =========================================================================
+    function createFloatingHearts() {
+      const layer = document.getElementById('hearts-layer');
+      const emojis = ['💗', '💕', '💖', '❤️', '🌸', '💓'];
+      for (let i = 0; i < 22; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-heart';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.fontSize = `${14 + Math.random() * 18}px`;
+        el.style.animationDuration = `${8 + Math.random() * 10}s`;
+        el.style.animationDelay = `${Math.random() * 10}s`;
+        layer.appendChild(el);
+      }
+    }
+
+    // =========================================================================
+    // 3. STORY TIMELINE
+    // =========================================================================
+    const STORY_EVENTS = [
+      { title: 'When we first met', date: '07/06/2025', desc: 'Place: On Instagram.', icon: '✨' },
+      { title: 'Our first conversation', date: '07/06/2025', desc: 'We first talked at 7:38 PM.', icon: '💬' },
+      { title: 'Our first date', date: '17/10/2025', desc: 'Place: Nexus Mall.', icon: '☕' },
+      { title: 'Our first special memory', date: '27/04/2026', desc: 'The first time we kissed.', icon: '🌸' },
+      { title: 'Our relationship milestone', date: '18/12/2026', desc: 'OUR MARRIAGE! We lost our virginity 10 days later, on 28/12/2026.', icon: '🎉' },
+      { title: 'The day we became us', date: '01/06/2026', desc: 'The best day of my life.', icon: '❤️' },
+    ];
+
+    function renderTimeline() {
+      const list = document.getElementById('timeline-list');
+      list.innerHTML = STORY_EVENTS.map((ev) => `
+        <div class="relative bg-white/85 rounded-2xl p-4 sm:p-5 border border-pink-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
+          <span class="absolute -left-8 sm:-left-10 top-5 w-7 h-7 rounded-full bg-cherryRed text-white flex items-center justify-center text-xs shadow-md ring-4 ring-pink-100">
+            ${ev.icon}
+          </span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h3 class="font-playful font-bold text-lg text-cherryRed">${ev.title}</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-pink-100 text-pink-700">${ev.date}</span>
+          </div>
+          <p class="text-sm text-rose-900/80 font-medium leading-relaxed">${ev.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 4. MEMORIES GALLERY (8 POLAROID CARDS WITH PASTEL SVG ART)
+    // =========================================================================
+    const MEMORIES = [
+      { caption: 'Our little moment #1', image: 'assets/photos/1.jpg', tilt: '-2deg' },
+      { caption: 'Our little moment #2', image: 'assets/photos/2.jpg', tilt: '2deg' },
+      { caption: 'Our little moment #3', image: 'assets/photos/3.jpg', tilt: '-1.5deg' },
+      { caption: 'Our little moment #4', image: 'assets/photos/4.jpg', tilt: '1.8deg' },
+      { caption: 'Our little moment #5', image: 'assets/photos/5.jpg', tilt: '1.5deg' },
+      { caption: 'Our little moment #6', image: 'assets/photos/6.jpg', tilt: '-2deg' },
+      { caption: 'Our little moment #7', image: 'assets/photos/7.jpg', tilt: '2deg' },
+      { caption: 'Our little moment #8', image: 'assets/photos/8.jpg', tilt: '-1.5deg' },
+    ];
+
+    function renderMemories() {
+      const grid = document.getElementById('memories-grid');
+      grid.innerHTML = MEMORIES.map((m, i) => `
+        <div class="polaroid p-3 pb-4 relative" style="transform: rotate(${m.tilt});">
+          <span class="absolute -top-2.5 -right-2 text-lg">💗</span>
+          <div class="w-full aspect-square rounded-xl overflow-hidden mb-3 bg-pink-100">
+            <img src="${m.image}" alt="${m.caption}" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <p class="font-playful text-center text-sm font-semibold text-cherryRed">${m.caption}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. REASONS CARDS (12 INTERACTIVE FLIP CARDS)
+    // =========================================================================
+    const REASONS = [
+      { front: 'Your smile', back: 'It instantly brightens even my slowest days.' },
+      { front: 'Your hugs', back: 'My favourite place in the entire world to be.' },
+      { front: 'The way you care', back: 'Every tiny thoughtful thing you do never goes unnoticed, and I feel seen' },
+      { front: 'The way you make me laugh', back: 'You always know how to turn my mood around.' },
+      { front: 'Ordinary days with you', back: 'You make even the simplest moments feel magical.' },
+      { front: 'Your voice', back: 'Hearing you talk makes everything feel calm and safe, sounds like a song everytime you laugh and take.' },
+      { front: 'Your kindness', back: 'You have the warmest, most gentle heart and I will take care of it forever coz its mine now.' },
+      { front: 'How you listen', back: 'You always make me feel heard and understood.' },
+      { front: 'Your patience', back: 'Thank you for always being so understanding with me and bearing me for so long, no one could ever.' },
+      { front: 'Your silly side', back: 'I adore every goofy and lame joke of yours, it always gets me laugh, and playful moments we share.' },
+      { front: 'The way you look at me', back: 'It still gives me butterflies every single time and I get lost in those eyes.' },
+      { front: 'Just being you', back: 'Out of everyone in the world, I would always choose you and I love you to the moon and back' },
+    ];
+
+    function renderReasons() {
+      const grid = document.getElementById('reasons-grid');
+      grid.innerHTML = REASONS.map((r, i) => `
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span class="text-xs font-playful font-bold text-pink-500 mb-1">#${i + 1}</span>
+              <h3 class="font-playful font-bold text-base sm:text-lg text-cherryRed leading-tight">${r.front}</h3>
+              <span class="text-xs text-pink-500 mt-2">Tap to reveal 💗</span>
+            </div>
+            <div class="flip-back">
+              <span class="text-xl mb-1">❤️</span>
+              <p class="text-xs sm:text-sm font-semibold leading-snug">${r.back}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. LETTER ENVELOPE TOGGLE
+    // =========================================================================
+    function toggleEnvelope() {
+      const env = document.getElementById('envelope');
+      const paper = document.getElementById('letter-paper');
+      const hint = document.getElementById('envelope-hint');
+      const isOpen = env.classList.toggle('open');
+      paper.classList.toggle('open', isOpen);
+      hint.textContent = isOpen ? 'Tap the envelope to fold it back up 💌' : 'Tap the envelope to open your love letter 💕';
+    }
+
+    // =========================================================================
+    // 7. FOREVER SURPRISE BUTTON (EXACT TEXT REQUIREMENT)
+    // =========================================================================
+    let foreverRevealed = false;
+    function revealForever(event) {
+      if (foreverRevealed) return;
+      foreverRevealed = true;
+
+      const btn = document.getElementById('forever-btn');
+      btn.textContent = 'Forever mine for the next 69 years and 7 lives ❤️';
+      btn.classList.add('forever-glow');
+      btn.disabled = true;
+
+      document.getElementById('forever-sub').classList.remove('opacity-0');
+      const adiJayName = document.getElementById('adijay-name');
+      adiJayName.classList.remove('opacity-0', 'scale-75');
+      adiJayName.classList.add('opacity-100', 'scale-100');
+
+      // Spawn celebratory heart burst from button center
+      const rect = btn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const emojis = ['❤️', '💖', '💕', '💗', '💍', '✨', '🌸'];
+      for (let i = 0; i < 36; i++) {
+        const h = document.createElement('span');
+        h.className = 'burst-heart';
+        h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.4;
+        const dist = 90 + Math.random() * 210;
+        h.style.left = `${cx}px`;
+        h.style.top = `${cy}px`;
+        h.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        h.style.setProperty('--ty', `${Math.sin(angle) * dist - 40}px`);
+        h.style.setProperty('--rot', `${(Math.random() - 0.5) * 180}deg`);
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1450);
+      }
+    }
+
+    // =========================================================================
+    // 8. FIREWORKS CANVAS (NEW YEAR 2027)
+    // =========================================================================
+    const fwCanvas = document.getElementById('fireworks-canvas');
+    const fwCtx = fwCanvas.getContext('2d');
+    let fwAnimId = null;
+    let fwTimer = null;
+    let particles = [];
+
+    function resizeFireworks() {
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+    }
+
+    function spawnFirework() {
+      const x = Math.random() * fwCanvas.width;
+      const y = Math.random() * (fwCanvas.height * 0.55) + 40;
+      const colors = ['#ff5d8f', '#d91e4f', '#ffd166', '#c77dff', '#ff99c8', '#ffffff'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 28; i++) {
+        const angle = (Math.PI * 2 * i) / 28;
+        const speed = 1.6 + Math.random() * 3.2;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color,
+          size: 2.2 + Math.random() * 2.5,
+        });
+      }
+    }
+
+    function loopFireworks() {
+      fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+      particles = particles.filter((p) => p.alpha > 0.03);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.035;
+        p.alpha -= 0.015;
+        fwCtx.globalAlpha = Math.max(0, p.alpha);
+        fwCtx.fillStyle = p.color;
+        fwCtx.beginPath();
+        fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fwCtx.fill();
+      }
+      fwCtx.globalAlpha = 1;
+      fwAnimId = requestAnimationFrame(loopFireworks);
+    }
+
+    function startFireworks() {
+      resizeFireworks();
+      if (!fwTimer) {
+        spawnFirework();
+        fwTimer = setInterval(spawnFirework, 950);
+      }
+      if (!fwAnimId) loopFireworks();
+    }
+
+    function stopFireworks() {
+      if (fwTimer) { clearInterval(fwTimer); fwTimer = null; }
+      if (fwAnimId) { cancelAnimationFrame(fwAnimId); fwAnimId = null; }
+      particles = [];
+      fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+    }
+
+    window.addEventListener('resize', resizeFireworks);
+
+    // =========================================================================
+    // 9. GENTLE MUSIC-BOX MELODY (WEB AUDIO API, OFF BY DEFAULT)
+    // =========================================================================
+    let audioCtx = null;
+    let musicOn = false;
+    let musicInterval = null;
+    let noteIdx = 0;
+    const MELODY = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46, 523.25, 659.25, 783.99, 1046.5];
+
+    function playChime(freq) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.9);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.95);
+    }
+
+    function toggleMusic() {
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+      musicOn = !musicOn;
+
+      if (musicOn) {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        playChime(MELODY[noteIdx % MELODY.length]);
+        noteIdx++;
+        musicInterval = setInterval(() => {
+          playChime(MELODY[noteIdx % MELODY.length]);
+          noteIdx++;
+        }, 620);
+        icon.textContent = '💖';
+        label.textContent = 'Music: ON';
+      } else {
+        clearInterval(musicInterval);
+        musicInterval = null;
+        icon.textContent = '🎵';
+        label.textContent = 'Music: OFF';
+      }
+    }
+
+    // Initialize everything on load
+    window.addEventListener('DOMContentLoaded', () => {
+      buildNavDots();
+      createFloatingHearts();
+      renderTimeline();
+      renderMemories();
+      renderReasons();
+    });
+  </script>
+</body>
+</html>
